@@ -15,9 +15,9 @@ class Projection(object):
         self.options = options
 
     def run(self):
-
+        # 6-12, 17, 27-32
         unc = np.eye(1)
-
+        # 0-5
         cc_6str = normalize(np.array([
             [1, 1, 1, 1, 1, 1],
             [1, -1, 1, -1, 1, -1],
@@ -26,33 +26,47 @@ class Projection(object):
             [2, -1, -1, 2, -1, -1],
             [0, 1, -1, 0, 1, -1],
         ]).T)
-
+        # 13-15
         cyc_6ang = normalize(np.array([
             [1, -1, 1, -1, 1, -1],
             [2, -1, -1, 2, -1, -1],
             [0, 1, -1, 0, 1, -1],
         ]).T)
-
+        # 16
         cc3_ang_1 = normalize(np.array([
             [1, -1]
         ]).T)
-
+        # Swap sym indices of last ind here and next one
+        # 18-21
+        ch_4ang = normalize(np.array([
+            [1, -1,  1, -1,  1, -1,  1, -1],
+            [1, -1, -1,  1,  1, -1, -1,  1],
+            [1, -1,  1, -1, -1,  1, -1,  1],
+            [1, -1, -1,  1, -1,  1,  1, -1],
+        ]).T)
+        
+        # ch_3ang = normalize(np.array([
+            # [1, -1, 1, -1, 1, -1],
+            # [2, -2,-1,  1,-1,  1],
+            # [0,  0, 1, -1,-1,  1],
+        # ]).T)
+        # 22
         ch_ang = normalize(np.array([
             [1, -1]
         ]).T)
-
+        # 23-25
         cyc_6tor = normalize(np.array([
             [1, -1, 1, -1, 1, -1],
             [1, 0, -1, 1, 0, -1],
             [-1, 2, -1, -1, 2, -1],
         ]).T)
-
+        # 26
         oh_rot = normalize(np.array([
             [1, 1]
         ]).T)
 
         Proj = block_diag(cc_6str, unc, unc, unc, unc, unc, unc, unc, cyc_6ang, cc3_ang_1, unc,
-                          ch_ang, ch_ang, ch_ang, ch_ang, ch_ang, cyc_6tor, oh_rot, unc, unc, unc, unc, unc, unc)
+                          ch_4ang, ch_ang, cyc_6tor, oh_rot, unc, unc, unc, unc, unc, unc)
 
         self.Proj = Proj
 

@@ -15,7 +15,7 @@ class Projection(object):
         self.options = options
 
     def run(self):
-
+        # 0-5
         cc_6str = normalize(np.array([
             [1, 1, 1, 1, 1, 1],
             [1,-1, 1,-1, 1,-1],
@@ -24,30 +24,30 @@ class Projection(object):
             [2,-1,-1, 2,-1,-1],
             [0, 1,-1, 0, 1,-1],
         ]).T)
-
+        # 6-7
         ch_2str = normalize(np.array([
             [1, 1],
             [1,-1]
         ]).T)
-
+        # 8-11
         ch_4str = normalize(np.array([
             [1, 1, 1, 1],
             [1, 1,-1,-1],
             [1,-1, 1,-1],
             [1,-1,-1, 1]
         ]).T)
-
+        # 12-14, 21-23
         cyc6_angtor = normalize(np.array([
             [1,-1, 1,-1, 1,-1],
             [2,-1,-1, 2,-1,-1],
             [0, 1,-1, 0, 1,-1]
         ]).T)
-
+        # 15-16
         ch_2ang = normalize(np.array([
             [1,-1, 1,-1],
             [1,-1,-1, 1]
         ]).T)
-
+        # 17-20
         ch_4ang = normalize(np.array([
             [1,-1, 1,-1, 1,-1, 1,-1],
             [1,-1, 1,-1,-1, 1,-1, 1],
@@ -59,12 +59,12 @@ class Projection(object):
         #     [1, 1],
         #     [1,-1]
         # ]).T)
-
+        # 24-25
         ch_2oop = normalize(np.array([
             [1, 1],
             [1,-1],
         ]).T)
-
+        # 26-29
         ch_4oop = normalize(np.array([
             [1, 1, 1, 1],
             [1, 1,-1,-1],

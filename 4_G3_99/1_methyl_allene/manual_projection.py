@@ -87,7 +87,13 @@ class Projection(object):
         liny_c4 = np.eye(1)
 
         Proj = block_diag(str_c2c4, str_c4c6, str_c6c8, str_c4h7, str_ch2_c8, str_ch3_c2, ang_c2c4c6,
-                          ang_ch_c4, ang_ch2_c8, ang_ch3_c2, rot_ch2_c8, rot_ch3_c2, oop_c8, oop_c4, linx_c4, liny_c4)
+                    ang_ch_c4, ang_ch2_c8, ang_ch3_c2, rot_ch2_c8, rot_ch3_c2, oop_c8, oop_c4, linx_c4, liny_c4)
+        # Proj = block_diag(str_c2c4, str_c4c6, str_c6c8, str_c4h7, str_ch2_c8, str_ch3_c2, ang_c2c4c6,
+                    # ang_ch_c4, ang_ch2_c8, ang_ch3_c2, rot_ch2_c8, rot_ch3_c2, oop_c8, oop_c4, linx_c4, liny_c4)
+        # Proj = block_diag(str_c2c4, str_c4c6, str_c6c8, str_c4h7, str_ch2_c8, str_ch3_c2, ang_c2c4c6,
+                          # ang_ch_c4, ang_ch2_c8, ang_ch3_c2, rot_ch2_c8, rot_ch3_c2, oop_c8, oop_c4, linx_c4, liny_c4)
+        # Proj = block_diag(str_c2c4, str_c4c6, str_c6c8, str_c4h7, str_ch2_c8, str_ch3_c2, ang_c2c4c6,
+                          # ang_ch_c4, ang_ch2_c8, ang_ch3_c2, rot_ch2_c8, rot_ch3_c2, oop_c8, oop_c4, ang_ch_c4, ang_ch_c4)
 
         self.Proj = Proj
 
@@ -95,6 +101,15 @@ class Projection(object):
             [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 13, 14, 16, 20, 22],
             [5, 8, 12, 15, 17, 18, 19, 21, 23]
         ], dtype=object)
+
+        # self.sym_sort = np.array([
+            # [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 13, 14, 16, 20, 22],
+            # [5, 8, 12, 15, 17, 18, 19, 21, 23]
+        # ], dtype=object)
+        # self.sym_sort = np.array([
+            # [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 13, 14, 16, 20, 23],
+            # [5, 8, 12, 15, 17, 18, 19, 21, 22]
+        # ], dtype=object)
 
 def normalize(mat):
     return 1/norm(mat, axis=0)*mat

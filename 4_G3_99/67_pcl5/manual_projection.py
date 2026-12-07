@@ -47,12 +47,15 @@ class Projection(object):
         self.Proj = Proj
 
         self.sym_sort = np.array([
-            [0, 2, ],
+            [0, 2],
             [],
-            [3, 4, 5, 6, 8, 10],
+            [[3, 4], [5, 6], [8, 10]],
+            # [3, 4, 5, 6, 8, 10],
+            # [3, 5, 8, 4, 6, 10],
             [],
             [1, 7],
-            [9, 11],
+            [[9, 11]],
+            # [9, 11],
         ], dtype=object)
 
 def normalize(mat):

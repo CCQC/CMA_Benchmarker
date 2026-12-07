@@ -47,13 +47,27 @@ class Projection(object):
             [1, -1]
         ]).T)
 
+        # 18-19
+        # ch_2ang = normalize(np.array([
+            # [1, -1, 1, -1],
+            # [1, -1, -1, 1]
+        # ]).T)
+        
+        # 20-22
+        # ch_3ang = normalize(np.array([
+            # [0,  0,  1, -1, -1,  1],
+            # [1, -1,  1, -1,  1, -1],
+            # [2, -2, -1,  1, -1,  1],
+        # ]).T)
         # 18-21
-        ch_2ang = normalize(np.array([
-            [1, -1, 1, -1],
-            [1, -1, -1, 1]
+        ch_4ang = normalize(np.array([
+            [1, -1, 1, -1, 1, -1, 1, -1],
+            [1, -1, -1, 1, 1, -1, -1, 1],
+            [1, -1, 1, -1,-1,  1,-1,  1],
+            [1, -1, -1, 1,-1,  1,  1,-1],
         ]).T)
 
-        # 22
+        # # 22
         ch_ang = normalize(np.array([
             [1, -1]
         ]).T)
@@ -83,7 +97,7 @@ class Projection(object):
         ]).T)
 
         Proj = block_diag(cc_6str, unc, ch_2str, ch_2str, unc, ch_2str, cyc_6ang, cc3_ang_1,
-                          ch_2ang, ch_2ang, ch_ang, ch2c_ang, cyc_6tor, ch2c_rot, unc, ch_2oop, ch_2oop, unc, unc)
+                          ch_4ang, ch_ang, ch2c_ang, cyc_6tor, ch2c_rot, unc, ch_2oop, ch_2oop, unc, unc)
 
         self.Proj = Proj
 

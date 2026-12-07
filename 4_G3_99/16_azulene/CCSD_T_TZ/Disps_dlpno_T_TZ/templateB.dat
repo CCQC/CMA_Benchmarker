@@ -9,7 +9,8 @@ set {
 reference rhf                          
 freeze_core true
 basis cc-pvtz
-pno_convergence very_tight
+pno_convergence tight
+dlpno_local_orbitals pipek_mezey
 }
 
 e = energy('dlpno-ccsd(t)')

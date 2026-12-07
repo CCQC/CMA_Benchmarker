@@ -118,7 +118,8 @@ class Projection(object):
         oop_c3 = np.eye(1)
 
         Proj = block_diag(str_c4_c2, str_c3c4, str_c3c8, str_ch2_c1, str_ch2_c4, str_ch3_c5, ang_c2c3c4, ang_c4_c2, ang_ch_c3,
-                          ang_ch2c_c4, ang_ch2c_c1, ang_ch3_c5, rot_c1c5_c2c3, rot_ch2_c1, rot_ch2_c4, rot_ch3_c5, oop_c2, oop_c4, oop_c1, oop_c3)
+                          ang_ch2c_c4, ang_ch2c_c1, ang_ch3_c5, rot_c1c5_c2c3, rot_ch2_c1, rot_ch2_c4, rot_ch3_c5, oop_c4,#2 
+                          oop_c4, oop_c1, oop_c3)
 
         self.Proj = Proj
 

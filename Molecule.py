@@ -11,7 +11,7 @@ pd.set_option("display.max_columns", 15)
 class Molecule(object):
 
     def __init__(self,job,h_theory):
-        info = re.search(r"/(\d*)_.*/(\d*)_(.*)/", job)
+        info = re.search(r"(\d*)_.*\/(\d*)_(.*)", job)
         self.ID = f"{info.group(1)}.{info.group(2)}"
         self.name = info.group(3)
         # if info.group(1) == "1":

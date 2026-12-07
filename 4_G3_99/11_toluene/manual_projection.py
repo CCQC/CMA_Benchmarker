@@ -15,9 +15,9 @@ class Projection(object):
         self.options = options
 
     def run(self):
-
+        # 0, 14, 33, 38
         unc = np.eye(1)
-
+        # 1-6
         cc_6str = normalize(np.array([
             [1, 1, 1, 1, 1, 1],
             [1, -1, 1, -1, 1, -1],
@@ -26,28 +26,28 @@ class Projection(object):
             [2, -1, -1, 2, -1, -1],
             [0, 1, -1, 0, 1, -1],
         ]).T)
-
+        # 7-9
         ch3_str = normalize(np.array([
             [1, 1, 1],
             [2, -1, -1],
             [0, 1, -1]
         ]).T)
-
+        # 10-11, 12-13
         ch_2str = normalize(np.array([
             [1, 1],
             [1, -1]
         ]).T)
-
+        # 15
         cc3_ang_1 = normalize(np.array([
             [1, -1]
         ]).T)
-
+        # 16-18
         cyc_6ang = normalize(np.array([
             [1, -1, 1, -1, 1, -1],
             [2, -1, -1, 2, -1, -1],
             [0, 1, -1, 0, 1, -1],
         ]).T)
-
+        # 19-23
         ch3_ang = normalize(np.array([
             [1, 1, 1, -1, -1, -1],
             [2, -1, -1, 0, 0, 0],
@@ -55,33 +55,42 @@ class Projection(object):
             [0, 0, 0, 2, -1, -1],
             [0, 0, 0, 0, 1, -1]
         ]).T)
-
-        ch_2ang = normalize(np.array([
-            [1, -1, 1, -1],
-            [1, -1, -1, 1]
+        # # 24-25, 26-27
+        # ch_2ang = normalize(np.array([
+            # [1, -1, 1, -1],
+            # [1, -1, -1, 1]
+        # ]).T)
+        # 24-27
+        ch_4ang = normalize(np.array([
+            [1, -1, 1, -1, 1,-1, 1,-1],
+            [1, -1, -1, 1, 1,-1,-1, 1],
+            [1, -1, 1, -1,-1, 1,-1, 1],
+            [1, -1, -1, 1,-1, 1, 1,-1]
         ]).T)
-
+        # 28
         ch_ang = normalize(np.array([
             [1, -1]
         ]).T)
-
+        # 29-31
         cyc_6tor = normalize(np.array([
             [1, -1, 1, -1, 1, -1],
             [0, -1, 1, 0, -1, 1],
             [2, -1, -1, 2, -1, -1],
         ]).T)
-
+        # 32
         ch3_rot = normalize(np.array([
             [1, 1, 1, 1, 1, 1]
         ]).T)
-
+        # 34-35, 36-37
         ch_2oop = normalize(np.array([
             [1, 1],
             [1, -1],
         ]).T)
 
+        # Proj = block_diag(unc, cc_6str, ch3_str, ch_2str, ch_2str, unc, cc3_ang_1, cyc_6ang,
+                          # ch3_ang, ch_2ang, ch_2ang, ch_ang, cyc_6tor, ch3_rot, unc, ch_2oop, ch_2oop, unc)
         Proj = block_diag(unc, cc_6str, ch3_str, ch_2str, ch_2str, unc, cc3_ang_1, cyc_6ang,
-                          ch3_ang, ch_2ang, ch_2ang, ch_ang, cyc_6tor, ch3_rot, unc, ch_2oop, ch_2oop, unc)
+                          ch3_ang, ch_4ang, ch_ang, cyc_6tor, ch3_rot, unc, ch_2oop, ch_2oop, unc)
 
         self.Proj = Proj
         

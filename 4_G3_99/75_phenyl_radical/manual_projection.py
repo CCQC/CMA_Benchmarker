@@ -15,9 +15,9 @@ class Projection(object):
         self.options = options
 
     def run(self):
-
+        # 6, 24
         unc = np.eye(1)
-
+        # 0-5
         cc_6str = normalize(np.array([
             [1, 1, 1, 1, 1, 1],
             [1,-1, 1,-1, 1,-1],
@@ -26,44 +26,57 @@ class Projection(object):
             [2,-1,-1, 2,-1,-1],
             [0, 1,-1, 0, 1,-1],
         ]).T)
-
+        # 7-8, 9-10
         ch_2str = normalize(np.array([
             [1, 1],
             [1,-1]
         ]).T)
-
+        # 11-13
         cyc_6ang = normalize(np.array([
             [1,-1, 1,-1, 1,-1],
             [2,-1,-1, 2,-1,-1],
             [0, 1,-1, 0, 1,-1]
         ]).T)
-
+        # 14
         ch_ang = normalize(np.array([
             [1,-1]
         ]).T)
-
-        ch_2ang = normalize(np.array([
-            [1,-1, 1,-1],
-            [1,-1,-1, 1]
+        # 14-16
+        # ch_3ang = normalize(np.array([
+            # [1,-1, 1,-1, 1,-1],
+            # [0, 0, 1,-1,-1, 1],
+            # [2,-2,-1, 1,-1, 1],
+        # ]).T)
+        # 17-18
+        # ch_2ang = normalize(np.array([
+            # [1,-1, 1,-1],
+            # [1,-1,-1, 1]
+        # ]).T)
+        # 15-18
+        ch_4ang = normalize(np.array([
+            [1,-1,-1, 1, 1,-1,-1, 1],
+            [1,-1, 1,-1, 1,-1, 1,-1],
+            [1,-1,-1, 1,-1, 1, 1,-1],
+            [1,-1, 1,-1,-1, 1,-1, 1]
         ]).T)
-
+        # 19-21
         cyc_6tor = normalize(np.array([
             [1,-1, 1,-1, 1,-1],
             [2,-1,-1, 2,-1,-1],
             [0,-1, 1, 0,-1, 1]
         ]).T)
-
+        # 22-23
         cc_2tor = normalize(np.array([
             [1, 1],
             [1,-1]
         ]).T)
-
+        # 25-26
         ch_4oop_sym = normalize(np.array([
             [1, 1, 1, 1],
             [1, 1,-1,-1]
         ]).T)
 
-        Proj = block_diag(cc_6str,unc,ch_2str,ch_2str,cyc_6ang,ch_ang,ch_2ang,ch_2ang,cyc_6tor,cc_2tor,unc, ch_4oop_sym)
+        Proj = block_diag(cc_6str,unc,ch_2str,ch_2str,cyc_6ang,ch_ang,ch_4ang,cyc_6tor,cc_2tor,unc, ch_4oop_sym)
 
         self.Proj = Proj
 
