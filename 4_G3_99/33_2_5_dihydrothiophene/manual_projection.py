@@ -67,16 +67,21 @@ class Projection(object):
             [0, 1-a, a-1, a-b, b-a],
         ]).T)
 
-        ch_2oop = normalize(np.array([
-            [1, 1],
-            [1, -1],
+        ch_2oop_sym = normalize(np.array([
+            [1, 1]
         ]).T)
 
         Proj = block_diag(cyc_5str, ch2_2str, ch_2str, cyc_5ang,
-                          ch2_2ang, ch_2ang, cyc_5tor, ch_2oop)
+                          ch2_2ang, ch_2ang, cyc_5tor, unc, ch_2oop_sym)
 
         self.Proj = Proj
 
+        self.sym_sort = np.array([
+            [0, 1, 3, 5, 9, 11, 13, 17, 21],
+            [8, 16, 20, 23, 25],
+            [7, 15, 19, 24, 26],
+            [2, 4, 6, 10, 12, 14, 18, 22],
+        ], dtype=object)
 
 def normalize(mat):
     return 1/norm(mat, axis=0)*mat

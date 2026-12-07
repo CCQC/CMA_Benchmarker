@@ -64,9 +64,9 @@ class Projection(object):
         ]).T)
 
         cyc_6tor = normalize(np.array([
-            [1, -1, 1, -1, 1, -1],
-            [1, 0, -1, 1, 0, -1],
-            [-1, 2, -1, -1, 2, -1],
+            [1,-1, 1,-1, 1,-1],
+            [2,-1,-1, 2,-1,-1],
+            [0,-1, 1, 0,-1, 1]
         ]).T)
 
         Proj = block_diag(cc_6str, ch2_2str, ch2_2str, ch2_str,
@@ -74,6 +74,10 @@ class Projection(object):
 
         self.Proj = Proj
 
+        self.sym_sort = np.array([
+            [0, 3, 4, 6, 8, 10, 12, 14, 15, 16, 17, 19, 20, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41],
+            [1, 2, 5, 7, 9, 11, 13, 18, 21, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40],
+        ], dtype=object)
 
 def normalize(mat):
     return 1/norm(mat, axis=0)*mat

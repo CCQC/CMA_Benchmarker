@@ -9,6 +9,6 @@ set,spin=1
  geometry = {
 }
 
-basis=cc-pvdz
+basis=cc-pvtz
 {rhf;maxit,200}
-{uccsd(t);maxit,200}
+{uccsd;maxit,200}
